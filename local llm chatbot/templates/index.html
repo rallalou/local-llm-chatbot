@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IA local Rayan</title>
+
+  <!-- Flask sert static via /static/... -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div class="brand-text">
+          <div class="brand-title">Rayan AI</div>
+          <div class="brand-subtitle">Chat local (Flask + LM Studio)</div>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="btn btn-primary">+ Nouveau chat</button>
+
+      <div class="section">
+        <div class="section-title">Conversations</div>
+        <div id="threads" class="threads">
+          <button class="thread active">
+            <span class="thread-title">Discussion 1</span>
+            <span class="thread-meta">Aujourd’hui</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Réglages</div>
+        <div class="settings">
+          <label class="toggle">
+            <input id="autoScrollToggle" type="checkbox" checked>
+            <span>Auto-scroll</span>
+          </label>
+
+          <label class="toggle">
+            <input id="compactToggle" type="checkbox">
+            <span>Mode compact</span>
+          </label>
+
+          <button id="clearBtn" class="btn btn-ghost">Effacer le chat</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="statusText" class="status-text">Prêt</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT -->
+    <main class="main">
+      <header class="topbar">
+        <h1 class="page-title">Chat</h1>
+        <div class="topbar-actions">
+          <span class="hint">Entrée = envoyer · Shift+Entrée = nouvelle ligne</span>
+        </div>
+      </header>
+
+      <section class="chat">
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+
+  <! -- ajout de fichier joint -->
+  
+<div class="composer">
+  <div class="attachments" id="attachments"></div>
+
+  <div class="composer-inner">
+    <!-- Input fichier caché -->
+    <input
+      type="file"
+      id="fileInput"
+      class="file-input"
+      multiple
+      accept=".pdf,.txt,.docx"
+    />
+
+    <!-- Bouton trompe-l’œil (ouvre le file picker) -->
+    <button id="attachBtn" class="btn btn-ghost" type="button" title="Joindre un document">
+      📎
+    </button>
+
+    <textarea id="userInput" rows="1" placeholder="Écris un message…" autocomplete="off"></textarea>
+
+    <button id="sendBtn" class="btn btn-primary" type="button">Envoyer</button>
+  </div>
+
+  <div class="composer-help">
+    Formats: PDF, TXT, DOCX · Tu peux aussi glisser-déposer un fichier dans la page.
+  </div>
+</div>
+
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
